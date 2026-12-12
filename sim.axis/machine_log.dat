@@ -3,3 +3,66 @@
 Sat12 13:26: Machine OFF
 Sat12 13:26: Hard limits tripped
 Sat12 13:26: Tool 0: No Tool
+Sat12 13:27: Machine ON
+Sat12 13:29: Set Origin of Axis Z to 11.625000
+Sat12 13:30:  abort pressed
+Sat12 13:30:  abort pressed
+Sat12 13:31: Loaded tool 13
+Sat12 13:31: Tool 13: 3/8" 4F chamfer mill 
+Sat12 13:31: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 13:31: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 13:31: G-Code error in op1 - 4,5x2,9x1,25.ngc
+Near line 3059 of
+/home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Requested tool 74 not found in the tool table
+Sat12 13:32: Tool 13: 3/8" 4F chamfer mill 
+Sat12 13:32: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 13:32: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 14:17: Machine OFF
+Sat12 15:03: Machine ON
+Sat12 15:04: Tool 33: 1/4" 3F end mill 
+Sat12 15:04:  Auto Tool probe disabled 
+Sat12 15:04:  abort pressed
+Sat12 15:04:  abort pressed
+Sat12 15:04: Cannot switch pages while in AUTO mode
+Sat12 15:04: Cannot switch pages while in AUTO mode
+Sat12 15:04: Loaded tool 21
+Sat12 15:04: Tool 21: 1/8" 4F end drill 
+Sat12 15:04: Tool 33: 1/4" 3F end mill 
+Sat12 15:05:  Probe Height: -16.1460
+Sat12 15:05: Tool 33: 1/4" 3F end mill 
+Sat12 15:05:  Block Height: 0.0000
+Sat12 15:05:  Probe Result: -11.9451
+Sat12 15:05: can't do that (EMC_TRAJ_SET_TELEOP_ENABLE) in auto mode with the interpreter paused
+Sat12 15:05: Can't switch mode while mode is AUTO and interpreter is not IDLE
+Sat12 15:11: Tool 54: 0.3125" twist drill, aluminum 
+Sat12 15:12:  Probe Height: -16.1460
+Sat12 15:12: Tool 54: 0.3125" twist drill, aluminum 
+Sat12 15:12:  Block Height: 0.0000
+Sat12 15:12:  Probe Result: -11.7668
+Sat12 15:13: Tool 74: 5/16" 2F ball mill 
+Sat12 15:13:  Probe Height: -16.1460
+Sat12 15:13: Tool 74: 5/16" 2F ball mill 
+Sat12 15:13:  Block Height: 0.0000
+Sat12 15:13:  Probe Result: -13.2301
+Sat12 15:20: Tool 11: 1/8" 2F chamfer mill 
+Sat12 15:20:  Probe Height: -16.1460
+Sat12 15:20: Tool 11: 1/8" 2F chamfer mill 
+Sat12 15:20:  Block Height: 0.0000
+Sat12 15:20:  Probe Result: -13.0249
+Sat12 15:29: Cannot switch pages while in AUTO mode
+Sat12 15:29: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 15:29: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 15:30: Loaded tool 99
+Sat12 15:30: Tool 99: Haimer Probe 
+Sat12 15:32: Divided Axis X in Half - 0.158500
+Sat12 15:32: Divided Axis Y in Half - -0.157998
+Sat12 15:33: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 15:33: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 15:35: Cannot switch pages while in AUTO mode
+Sat12 15:37: Tool 33: 1/4" 3F end mill 
+Sat12 15:37:  Auto Tool probe disabled 
+Sat12 15:46: Tool 74: 5/16" 2F ball mill 
+Sat12 15:46:  Auto Tool probe disabled 
+Sat12 15:59: Machine OFF
+Sat12 18:41: Machine ON
