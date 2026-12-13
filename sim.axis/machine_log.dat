@@ -66,3 +66,23 @@ Sat12 15:46: Tool 74: 5/16" 2F ball mill
 Sat12 15:46:  Auto Tool probe disabled 
 Sat12 15:59: Machine OFF
 Sat12 18:41: Machine ON
+Sat12 18:42: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 18:42: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op1 - 4,5x2,9x1,25.ngc
+Sat12 18:46: Tool 33: 1/4" 3F end mill 
+Sat12 18:46:  Auto Tool probe disabled 
+Sat12 18:49: Tool 54: 0.3125" twist drill, aluminum 
+Sat12 18:49:  Auto Tool probe disabled 
+Sat12 18:50: Tool 74: 5/16" 2F ball mill 
+Sat12 18:50:  Auto Tool probe disabled 
+Sat12 18:55: Tool 11: 1/8" 2F chamfer mill 
+Sat12 18:55:  Auto Tool probe disabled 
+Sat12 19:00: Cannot switch pages while in AUTO mode
+Sat12 19:00: Loaded program file : /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 19:00: Loaded file /home/callum/linuxcnc/configs/nc_files/climbing/warm up hangboard r5/op2 - big on left.ngc
+Sat12 19:02: Divided Axis X in Half - 0.157000
+Sat12 19:02: Divided Axis Y in Half - -0.155999
+Sat12 19:03: Tool 33: 1/4" 3F end mill 
+Sat12 19:03:  Auto Tool probe disabled 
+Sat12 19:08: Tool 74: 5/16" 2F ball mill 
+Sat12 19:08:  Auto Tool probe disabled 
+Sat12 19:18: Machine OFF
