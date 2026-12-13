@@ -1,16 +1,16 @@
-T74  P0   D+0.312500 Z+2.915913 ;5/16" 2F ball mill 
+T74  P0   D+0.312500 Z+2.916624 ;5/16" 2F ball mill 
 T81  P0   D+0.562500 Z+5.207610 ;9/16" 4F HSS long end mill 
 T2   P0   D+2.000000 Z+9.000000 ;2" facemill, aluminum 
 T3   P0   D+2.000000 Z+9.000000 ;2" facemill, steel 
 T11  P0   D+0.125000 Z+3.121127 ;1/8" 2F chamfer mill 
 T12  P0   D+0.236000 Z+3.214550 ;6mm 2F chamfer mill 
-T13  P0   D+0.375000 Z+2.901730 ;3/8" 4F chamfer mill 
+T13  P0   D+0.375000 Z+2.902282 ;3/8" 4F chamfer mill 
 T14  P0   D+0.750000 Z+9.000000 ;1F indexable chamfer mill 
 T21  P0   D+0.125000 Z+2.337090 ;1/8" 4F end drill 
 T22  P0   D+0.187500 Z+3.550280 ;3/16" 4F end mill 
 T23  P0   D+0.250000 Z+9.000000 ;1/4" 4F end mill 
 T24  P0   D+2.000000 Z+9.000000 ;--- 
-T25  P0   D+0.375000 Z+4.534440 ;3/8" 4F end mill 
+T25  P0   D+0.375000 Z+3.104268 ;3/8" 4F end mill 
 T31  P0   D+0.125000 Z+3.376050 ;1/8" 3F end mill 
 T32  P0   D+0.187500 Z+3.550070 ;3/16" 3F end mill 
 T33  P0   D+0.250000 Z+4.200882 ;1/4" 3F end mill 
@@ -20,7 +20,7 @@ T36  P0   D+0.375000 Z+3.770860 ;3/8" long 3F end mill
 T42  P0   D+0.187500 Z+9.000000 ;3/16" 3F end mill, DLC 
 T43  P0   D+0.250000 Z+4.195070 ;1/4" 3F end mill, DLC 
 T45  P0   D+0.375000 Z+9.000000 ;3/8" 3F end mill, DLC 
-T50  P0   D+0.250000 Z+3.075440 ;1/4" 140 deg spot drill 
+T50  P0   D+0.250000 Z+3.076097 ;1/4" 140 deg spot drill 
 T51  P0   D+0.201000 Z+3.906100 ;.201" twist drill, aluminum 
 T52  P0   D+0.500000 Z+6.490230 ;1/2" twist drill 
 T53  P0   D+0.264000 Z+4.289850 ;0.264" twist drill, aluminum 
@@ -29,7 +29,7 @@ T71  P0   D+0.125000 Z+4.020420 ;1/8" 2F ball mill
 T72  P0   D+0.187500 Z+3.511940 ;3/16" 2F ball mill 
 T101 P0   D+0.100000 Z+5.862630 ;random ~0.100" twist drill 
 T102 P0   D+0.200000 Z+6.387930 ;random ~0.200" twist drill 
-T103 P0   D+0.300000 Z+6.765580 ;random ~0.300" twist drill 
+T103 P0   D+0.300000 Z+6.978345 ;random ~0.300" twist drill 
 T104 P0   D+0.400000 Z+9.000000 ;random ~0.400" twist drill 
 T105 P0   D+0.500000 Z+9.000000 ;random ~0.500" twist drill 
 T99  P0   Z+6.433000 ;Haimer Probe 
