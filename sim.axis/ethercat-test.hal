@@ -3,7 +3,11 @@ loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EM
 loadusr -W lcec_conf ethercat-test.xml
 # loadusr -W mb2hal config=spindle_mb2hal.ini
 loadrt lcec
-loadrt not
+loadrt conv_u32_bit count=4
+# 4-input OR (Modbus), 5-input OR (stop sources), 3-input AND (spindle permit)
+loadrt logic count=3 personality=0x204,0x205,0x103
+loadrt timedelay
+loadrt estop_latch
 
 
 #  %%%%%%%%%%%% MB2HAL FOR SPINDLE OVER RS485 %%%%%%%%%%%%%%%
@@ -14,13 +18,6 @@ loadrt mux4
 loadrt and2 count=2
 loadrt near
 
-addf mult2.0 servo-thread
-addf mult2.1 servo-thread
-addf mult2.2 servo-thread
-addf mux4.0  servo-thread
-addf and2.0  servo-thread
-addf and2.1  servo-thread
-addf near.0  servo-thread
 
 setp mult2.0.in0 20                      
 # 10k rpm = 400 Hz, so output rotations per second times 24 should scale correctly
@@ -28,9 +25,10 @@ net spindle-cmd-rps-abs       => mult2.0.in1
 net speed.vfd mb2hal.speed.00 <= mult2.0.out
 net spindle-cmd-rps-abs       <= spindle.0.speed-out-rps-abs
 
-net S-on  and2.0.in0 <= spindle.0.on 
+net spindle-request spindle.0.on => logic.2.in-00
+net motion-enabled motion.motion-enabled => logic.2.in-01
+net S-on logic.2.and => and2.0.in0 and2.1.in0
 net S-fwd and2.0.in1 <= spindle.0.forward
-net S-on and2.1.in0 <= 
 net S-rev and2.1.in1 <= spindle.0.reverse
 
 net S-on-fwd mux4.0.sel0 <= and2.0.out
@@ -86,8 +84,26 @@ addf lcec.read-all            servo-thread
 addf cia402.0.read-all        servo-thread
 addf cia402.1.read-all        servo-thread
 addf cia402.2.read-all        servo-thread
+# Evaluate feedback and trips before motion reads its inputs.
+addf mult2.1 servo-thread
+addf mult2.2 servo-thread
+addf near.0 servo-thread
+addf conv-u32-bit.0 servo-thread
+addf conv-u32-bit.1 servo-thread
+addf conv-u32-bit.2 servo-thread
+addf conv-u32-bit.3 servo-thread
+addf logic.0 servo-thread
+addf timedelay.0 servo-thread
+addf logic.1 servo-thread
+addf estop-latch.0 servo-thread
 addf motion-command-handler   servo-thread
 addf motion-controller        servo-thread
+# Select decel stop immediately when the permit drops, even before task reacts.
+addf mult2.0 servo-thread
+addf logic.2 servo-thread
+addf and2.0 servo-thread
+addf and2.1 servo-thread
+addf mux4.0 servo-thread
 addf cia402.0.write-all       servo-thread
 addf cia402.1.write-all       servo-thread
 addf cia402.2.write-all       servo-thread
@@ -111,18 +127,38 @@ setp cia402.2.csp-mode 1
 setp cia402.2.pos-scale 85228257
 
 #*********************
-#   E-STOP
+#   MACHINE INTERLOCKS
 #*********************
-# I think the below sets the system as enable upon startup
-# setp iocontrol.0.emc-enable-in 1
+# MB2HAL clears each counter on success. Saturate rather than wrap at 2 errors.
+setp conv-u32-bit.0.clamp true
+setp conv-u32-bit.1.clamp true
+setp conv-u32-bit.2.clamp true
+setp conv-u32-bit.3.clamp true
+net vfd-rpm-errors     mb2hal.rpm.num_errors     => conv-u32-bit.0.in
+net vfd-power-errors   mb2hal.power.num_errors   => conv-u32-bit.1.in
+net vfd-control-errors mb2hal.control.num_errors => conv-u32-bit.2.in
+net vfd-speed-errors   mb2hal.speed.num_errors   => conv-u32-bit.3.in
+net vfd-rpm-error     conv-u32-bit.0.out => logic.0.in-00
+net vfd-power-error   conv-u32-bit.1.out => logic.0.in-01
+net vfd-control-error conv-u32-bit.2.out => logic.0.in-02
+net vfd-speed-error   conv-u32-bit.3.out => logic.0.in-03
+net vfd-comm-error logic.0.or => timedelay.0.in
+# Seconds since the first reported failure, not since the last valid frame.
+setp timedelay.0.on-delay 1.0
+setp timedelay.0.off-delay 0.0
+net vfd-comm-trip timedelay.0.out => logic.1.in-00
 
-# --- ESTOP-EXT --- takes input from switch
-addf not.0 servo-thread
-net estop-ext     not.0.in  <= lcec.0.0.in-1-eStop
-net not-estop-ext not.0.out => iocontrol.0.emc-enable-in
+# Preserve the active-high external stop. A fault on ANY drive stops ALL axes.
+net estop-ext lcec.0.0.in-1-eStop => logic.1.in-01
+net x-drive-fault cia402.0.drv-fault => joint.0.amp-fault-in logic.1.in-02
+net y-drive-fault cia402.1.drv-fault => joint.1.amp-fault-in logic.1.in-03
+net z-drive-fault cia402.2.drv-fault => joint.2.amp-fault-in logic.1.in-04
 
-net estop-out     <=  iocontrol.0.user-enable-out
-# net estop-out => hm2_7i92.0.7i84.0.0.output-00 FIND CORRECT OUTPUT PINS
+# Do not re-enable on recovery: require a new operator E-stop reset edge.
+net machine-trip logic.1.or => estop-latch.0.fault-in
+net estop-out iocontrol.0.user-enable-out => estop-latch.0.ok-in
+net estop-reset iocontrol.0.user-request-enable => estop-latch.0.reset
+net machine-permit estop-latch.0.ok-out => iocontrol.0.emc-enable-in motion.enable logic.2.in-02
 
 net probe  motion.probe-input <= lcec.0.0.in-4-Toolsetter-Trigger
 
@@ -180,7 +216,6 @@ net x-enable     => cia402.0.enable
 
 # net 0-home-index <= joint.0.index-enable  => cia402.0.home
 # net 0-enable     <= joint.0.amp-enable-out => cia402.0.enable
-# net 0-amp-fault  => joint.0.amp-fault-in   <= cia402.0.drv-fault
 # net 0-pos-cmd    <= joint.0.motor-pos-cmd  => cia402.0.pos-cmd
 # net 0-pos-fb     => joint.0.motor-pos-fb   <= cia402.0.pos-fb
 # net 0-home          lcec.0.0.in-5          => joint.0.home-sw-in
